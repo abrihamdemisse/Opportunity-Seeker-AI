@@ -1,0 +1,70 @@
+spring:
+  application:
+    name: opportunity-seeker-ai
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/opportunity_seeker}
+    username: ${DB_USERNAME:opportunity}
+    password: ${DB_PASSWORD:opportunity}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 10000
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  jackson:
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: never
+    include-stacktrace: never
+  forward-headers-strategy: framework
+  compression:
+    enabled: true
+    mime-types: text/html,text/css,application/javascript,application/json
+  servlet:
+    session:
+      timeout: 8h
+      cookie:
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+
+logging:
+  level:
+    root: INFO
+    com.dbu.opportunityseeker: INFO
+
+app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  search:
+    provider: ${SEARCH_PROVIDER:exa}
+    max-results: 20
+    timeout-seconds: 15
+    exa:
+      api-key: ${EXA_API_KEY:}
+      endpoint: https://api.exa.ai/search
+  ai:
+    enabled: ${AI_ENABLED:true}
+    base-url: ${AI_BASE_URL:https://api.groq.com/openai/v1}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:openai/gpt-oss-20b}
+    timeout-seconds: 45
+    max-input-chars: 12000
+  fetch:
+    timeout-seconds: 10
+    max-bytes: 600000
+    max-pages-per-search: 15
+    user-agent: "OpportunitySeekerBot/1.0 (academic project; contact: admin@example.edu)"

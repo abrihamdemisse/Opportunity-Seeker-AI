@@ -1,0 +1,10 @@
+target/
+.tools/
+.env
+*.log
+.idea/
+*.iml
+pgdata/
+.DS_Store
+.freebuff/
+.cloud-attachments/
