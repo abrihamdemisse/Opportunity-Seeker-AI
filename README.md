@@ -158,8 +158,8 @@ Compatibility (%) = matched applicable criteria / total applicable criteria × 1
 ```
 
 Every criterion has equal weight. A criterion is applicable only when both sides state enough information.
-Unknown criteria are excluded from the denominator, so missing data never lowers a score. If no criterion
-can be compared, the result is **Insufficient information** with no numeric score.
+Unknown criteria are excluded from the denominator, but each unknown criterion lowers the score by 0.5%.
+If no criterion can be compared, the result is **Insufficient information** with no numeric score.
 
 | Criterion | Comparison |
 | --- | --- |

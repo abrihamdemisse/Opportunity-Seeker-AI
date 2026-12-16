@@ -57,7 +57,7 @@
             + '<p class="hint">' + UI.escape(match.message || '') + '</p></div></div>'
             + eligibilityBlock(match)
             + '<h3 class="ledger-title">Scoring ledger</h3>'
-            + '<p class="hint">Each row below counts once. Unknown rows do not lower the score.</p>'
+            + '<p class="hint">Each row below counts once. Unknown rows affect the matching by 0.5%.</p>'
             + criteriaList(match.criteria || [])
             + (winnable ? '<p class="hint">' + winnable + ' row(s) can be improved from your profile.'
                 + ' <a href="/profile.html">Edit profile</a></p>' : '');

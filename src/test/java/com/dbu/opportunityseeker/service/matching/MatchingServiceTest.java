@@ -70,7 +70,7 @@ class MatchingServiceTest {
 
         assertThat(evaluation.applicableCriteria()).isEqualTo(5);
         assertThat(evaluation.matchedCriteria()).isEqualTo(5);
-        assertThat(evaluation.score()).isEqualByComparingTo(new BigDecimal("100.00"));
+        assertThat(evaluation.score()).isEqualByComparingTo(new BigDecimal("98.50"));
         assertThat(evaluation.criteria())
                 .filteredOn(criterion -> criterion.status() == CriterionStatus.UNKNOWN)
                 .hasSize(3);

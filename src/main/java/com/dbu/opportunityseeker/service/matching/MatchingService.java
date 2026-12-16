@@ -22,7 +22,8 @@ import java.util.stream.Collectors;
 /**
  * Deterministic compatibility scoring (SRS section 9.3):
  * score = matched applicable criteria / total applicable criteria * 100.
- * Every criterion has equal weight. Unknown criteria are excluded from the denominator.
+ * Every criterion has equal weight. Unknown criteria are excluded from the denominator,
+ * but each unknown criterion lowers the score by 0.5%.
  * The engine is pure and unit-testable (NFR-13).
  */
 @Service
@@ -41,6 +42,7 @@ public class MatchingService {
 
         long applicable = criteria.stream().filter(criterion -> criterion.status() != CriterionStatus.UNKNOWN).count();
         long matched = criteria.stream().filter(criterion -> criterion.status() == CriterionStatus.MATCHED).count();
+        long unknown = criteria.stream().filter(criterion -> criterion.status() == CriterionStatus.UNKNOWN).count();
 
         if (applicable == 0) {
             return new MatchEvaluation(null, MatchLevel.INSUFFICIENT, 0, 0, criteria,
@@ -50,6 +52,8 @@ public class MatchingService {
         BigDecimal score = BigDecimal.valueOf(matched)
                 .multiply(BigDecimal.valueOf(100))
                 .divide(BigDecimal.valueOf(applicable), 2, RoundingMode.HALF_UP);
+        score = score.subtract(BigDecimal.valueOf(unknown).multiply(new BigDecimal("0.5")));
+        score = score.setScale(2, RoundingMode.HALF_UP);
 
         MatchLevel level = score.compareTo(BigDecimal.valueOf(80)) >= 0 ? MatchLevel.HIGH
                 : score.compareTo(BigDecimal.valueOf(50)) >= 0 ? MatchLevel.MEDIUM
