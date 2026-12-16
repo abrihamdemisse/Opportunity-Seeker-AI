@@ -61,12 +61,12 @@ body {
     margin: 0;
     color: var(--ink);
     background-color: var(--paper);
-    background-image: radial-gradient(rgba(28, 24, 19, 0.055) 1px, transparent 1px);
-    background-size: 3px 3px;
     font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.6;
     overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
 }
 
 a {
@@ -1586,45 +1586,295 @@ th {
 
 /* ---------- home hero ---------- */
 .hero {
-    padding: 1.6rem 0 1.4rem;
+    padding: 1.6rem 0 1.6rem;
     border-bottom: 1px solid var(--rule);
     margin-bottom: 1.2rem;
 }
+
+.home-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(280px, 0.92fr);
+    gap: clamp(1.2rem, 3.5vw, 2.8rem);
+    align-items: center;
+}
+
 .hero-copy h1 {
     font-family: var(--font-display);
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-    line-height: 1.1;
-    margin: 0.4rem 0 0.6rem;
+    font-size: clamp(2rem, 4.2vw, 3.1rem);
+    line-height: 1.04;
+    margin: 0.4rem 0 0.75rem;
+    letter-spacing: -0.02em;
 }
+
+.hero-copy h1 em {
+    font-style: italic;
+    color: var(--accent);
+}
+
 .hero-copy p {
     color: var(--ink-soft);
     max-width: 52ch;
 }
 
-
-/* ================= Animated blurred gradient blobs ================= */
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: -20vh -20vw;
-    z-index: -1;
-    background:
-        radial-gradient(42vw 42vw at 8% 18%, rgba(178, 58, 37, 0.13), transparent 62%),
-        radial-gradient(38vw 38vw at 88% 12%, rgba(33, 68, 58, 0.15), transparent 62%),
-        radial-gradient(46vw 46vw at 52% 92%, rgba(53, 80, 126, 0.10), transparent 62%);
-    animation: blob-drift 30s ease-in-out infinite alternate;
-    filter: blur(70px) saturate(1.15);
-    opacity: 0.9;
-    pointer-events: none;
+.hero-highlights {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 1.05rem;
 }
 
-@keyframes blob-drift {
-    0%   { transform: translate(0, 0) scale(1); }
-    50%  { transform: translate(4vw, -3vh) scale(1.06); }
-    100% { transform: translate(-3vw, 4vh) scale(0.97); }
+.hero-art {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.hero-art svg {
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    display: block;
+    overflow: visible;
+}
+
+@media (max-width: 860px) {
+    .home-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-art svg {
+        max-width: 340px;
+    }
+}
+
+/* ---------- Alegria illustrations & discovery card ---------- */
+
+.alegria-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.alegria-svg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    overflow: visible;
+}
+
+.alegria-aside {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(243, 236, 221, 0.22);
+    display: flex;
+    justify-content: center;
+}
+
+.alegria-aside .alegria-svg {
+    width: 100%;
+    max-width: 290px;
+}
+
+.alegria-spot {
+    flex: 0 0 auto;
+    width: 156px;
+}
+
+.alegria-spot .alegria-svg {
+    width: 100%;
+}
+
+.alegria-empty {
+    margin: 0 auto 0.9rem;
+    max-width: 260px;
+}
+
+.alegria-empty .alegria-svg {
+    width: 100%;
+}
+
+.alegria-mini {
+    margin: 0 auto 0.75rem;
+    max-width: 170px;
+}
+
+.alegria-mini .alegria-svg {
+    width: 100%;
+}
+
+.search-intro-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr);
+    gap: clamp(1.2rem, 3vw, 2.4rem);
+    align-items: center;
+    background: var(--paper-3);
+    border: 1px solid var(--ink);
+    padding: clamp(1.2rem, 3vw, 2rem);
+    box-shadow: var(--shadow-hard);
+}
+
+.search-intro-copy h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+    margin-bottom: 0.45rem;
+}
+
+.search-intro-copy p {
+    color: var(--ink-soft);
+    font-family: var(--font-ui);
+    font-size: 0.92rem;
+    max-width: 50ch;
+}
+
+.quick-prompts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.prompt-chip {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 0.42rem 0.7rem;
+    cursor: pointer;
+    transition: transform 0.1s ease, box-shadow 0.12s ease, background 0.12s ease, color 0.12s ease;
+}
+
+.prompt-chip:hover {
+    background: var(--accent);
+    color: var(--paper-3);
+    border-color: var(--accent);
+    transform: translate(-1px, -1px);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+.section-head-art {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+}
+
+@media (max-width: 780px) {
+    .search-intro-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .alegria-spot {
+        width: 120px;
+    }
+}
+
+/* Subtle organic floating for Alegria accent shapes */
+@keyframes alegria-float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes alegria-float-alt {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(5px) rotate(3deg);
+    }
+}
+
+@keyframes alegria-pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.92;
+    }
+    50% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+}
+
+.alegria-float {
+    animation: alegria-float 5.5s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.alegria-float-slow {
+    animation: alegria-float-alt 7s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.alegria-sparkle {
+    animation: alegria-pulse 3.8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+/* ================= Static low-overhead blurred gradient blob circles ================= */
+
+main,
+.site-footer {
+    position: relative;
+    z-index: 1;
+}
+
+.bg-blobs {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.bg-blobs::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(28, 24, 19, 0.045) 1px, transparent 1px);
+    background-size: 3px 3px;
+}
+
+.bg-blob {
+    position: absolute;
+    border-radius: 50%;
+    aspect-ratio: 1 / 1;
+}
+
+.bg-blob-1 {
+    top: -16vh;
+    left: -10vw;
+    width: clamp(320px, 44vw, 600px);
+    background: radial-gradient(circle,
+        rgba(226, 114, 72, 0.28) 0%,
+        rgba(178, 58, 37, 0.16) 36%,
+        rgba(239, 184, 109, 0.07) 58%,
+        transparent 74%);
+}
+
+.bg-blob-2 {
+    bottom: -18vh;
+    right: -10vw;
+    width: clamp(340px, 46vw, 620px);
+    background: radial-gradient(circle,
+        rgba(64, 134, 114, 0.24) 0%,
+        rgba(53, 80, 126, 0.14) 38%,
+        rgba(130, 186, 164, 0.06) 60%,
+        transparent 74%);
 }
 
 @media (prefers-reduced-motion: reduce) {
-    body::before { animation: none; }
+    .alegria-float,
+    .alegria-float-slow,
+    .alegria-sparkle {
+        animation: none;
+    }
 }

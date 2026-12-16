@@ -17,6 +17,13 @@
         return Boolean(section && !section.hidden);
     }
 
+    function syncSearchIntro() {
+        const intro = document.getElementById('search-intro');
+        if (intro) {
+            intro.hidden = isLiveVisible();
+        }
+    }
+
     function saveSearchState() {
         if (liveSearching) {
             return;
@@ -97,6 +104,7 @@
         if (section) {
             section.hidden = !live.visible;
         }
+        syncSearchIntro();
         return true;
     }
 
@@ -141,7 +149,7 @@
 
         if (!liveResults.length) {
             results.innerHTML = UI.emptyState('No live results were found for this query.',
-                '<p class=\"hint\">Try broader keywords.</p>');
+                '<p class="hint">Try broader keywords.</p>', 'discover');
             if (pagination) {
                 pagination.hidden = true;
             }
@@ -198,6 +206,7 @@
         if (section) {
             section.hidden = false;
         }
+        syncSearchIntro();
         if (meta) {
             meta.textContent = 'Searching for “' + query + '”…';
         }
@@ -262,7 +271,8 @@
             const resultsEl = document.getElementById('live-results');
             if (resultsEl) {
                 resultsEl.innerHTML = UI.emptyState('No live results to show.',
-                    '<button class=\"btn btn-sm btn-outline\" type=\"button\" id=\"retry-search\">Try again</button>');
+                    '<button class="btn btn-sm btn-outline" type="button" id="retry-search">Try again</button>',
+                    'discover');
             }
             const retry = document.getElementById('retry-search');
             if (retry) {
@@ -328,6 +338,7 @@
                 if (liveSection) {
                     liveSection.hidden = true;
                 }
+                syncSearchIntro();
                 const liveResultsEl = document.getElementById('live-results');
                 if (liveResultsEl) {
                     liveResultsEl.innerHTML = '';
@@ -344,6 +355,22 @@
                 saveSearchState();
             });
         }
+        const searchIntro = document.getElementById('search-intro');
+        if (searchIntro) {
+            searchIntro.addEventListener('click', function (event) {
+                const chip = event.target.closest('.prompt-chip[data-query]');
+                if (!chip) {
+                    return;
+                }
+                const queryInput = document.getElementById('query');
+                const form = document.getElementById('search-form');
+                if (queryInput && form) {
+                    queryInput.value = chip.getAttribute('data-query') || '';
+                    form.requestSubmit();
+                }
+            });
+        }
+        syncSearchIntro();
         const livePrev = document.getElementById('live-prev');
         if (livePrev) {
             livePrev.addEventListener('click', function () {

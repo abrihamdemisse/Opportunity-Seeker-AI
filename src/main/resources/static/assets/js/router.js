@@ -92,6 +92,9 @@
         } else if (!old) {
             document.body.insertBefore(main, document.getElementById('site-footer'));
         }
+        if (typeof UI.hydrateAlegria === 'function') {
+            UI.hydrateAlegria(main);
+        }
     }
 
     function setTitle(title) {

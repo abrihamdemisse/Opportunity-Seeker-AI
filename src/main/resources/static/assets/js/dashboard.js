@@ -94,7 +94,8 @@
             stats(saved);
             if (!saved.length) {
                 list.innerHTML = UI.emptyState('You have not saved an opportunity yet.',
-                    '<a class="btn btn-sm btn-primary" href="/search.html">Discover opportunities</a>');
+                    '<a class="btn btn-sm btn-primary" href="/search.html">Discover opportunities</a>',
+                    'desk');
                 return;
             }
             list.innerHTML = saved.map(savedHtml).join('');

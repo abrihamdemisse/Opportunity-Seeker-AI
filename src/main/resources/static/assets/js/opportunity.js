@@ -44,7 +44,8 @@
     function renderMatch(match) {
         const panel = el('match-panel');
         if (!match) {
-            panel.innerHTML = '<p class="hint">Add a profile to see compatibility and eligibility.</p>'
+            panel.innerHTML = UI.alegria('match-prompt', 'alegria-mini')
+                + '<p class="hint">Add a profile to see compatibility and eligibility.</p>'
                 + '<a class="btn btn-sm btn-primary" href="/profile.html">Complete profile</a>';
             return;
         }
@@ -192,7 +193,8 @@
     async function loadMatch() {
         const panel = el('match-panel');
         if (!session) {
-            panel.innerHTML = '<p class="hint">Sign in and complete a profile to see compatibility and '
+            panel.innerHTML = UI.alegria('match-prompt', 'alegria-mini')
+                + '<p class="hint">Sign in and complete a profile to see compatibility and '
                 + 'eligibility for this opportunity.</p>'
                 + '<a class="btn btn-sm btn-outline" href="/login.html?next='
                 + encodeURIComponent('/opportunity.html?id=' + opportunityId) + '">Sign in</a>';
