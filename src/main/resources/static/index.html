@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Opportunity Seeker — Discover opportunities</title>
     <meta name="description" content="Discover internships, scholarships, jobs and fellowships, and see how well they fit your profile.">
+    <script>try{var t=localStorage.getItem("os.theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.dataset.theme="dark"}catch(e){}</script>
     <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
@@ -13,7 +14,7 @@
 <main class="container">
     <section id="hero" class="hero slogan-section home-hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-            <p class="kicker"><span>Discover</span> Opportunities</p>
+            <p class="kicker"><span class="ethio-tag">ዕድል</span> Opportunity Seeker</p>
             <h1 id="hero-title">Find the right opportunity. <em>See the why.</em></h1>
             <p>Search live, check compatibility against your profile, and keep the records you want to revisit.</p>
             <div class="hero-highlights" aria-hidden="true">
@@ -22,7 +23,16 @@
                 <span class="badge badge-medium">Eligibility checks</span>
             </div>
         </div>
-        <div class="hero-art" data-alegria="hero"></div>
+        <div class="hero-art">
+            <figure class="habesha-frame" style="margin:0">
+                <div class="tilet-bar tilet-bar-sm" aria-hidden="true"></div>
+                <img src="/assets/img/habesha-hero.png" alt="Ethiopian seeker in tibeb scarf reaching toward floating opportunity cards with a golden compass">
+                <figcaption class="habesha-frame-caption">
+                    <span>Addis &amp; Global · Curated Paths</span>
+                    <span class="ethio-tag">ተስፋና ዕድል</span>
+                </figcaption>
+            </figure>
+        </div>
     </section>
 
     <section class="search-band" aria-label="Search opportunities">
@@ -58,12 +68,51 @@
             until you read the source page.</p>
     </section>
 
+    <section id="habesha-showcase" aria-labelledby="showcase-title">
+        <div class="section-head">
+            <div>
+                <h2 id="showcase-title">Built for bold seekers &amp; ambitious teams</h2>
+            </div>
+        </div>
+        <div class="showcase-grid">
+            <article class="showcase-card">
+                <div class="showcase-media">
+                    <img src="/assets/img/habesha-horizons.png" alt="Researcher overlooking highland mountains toward rising sun and stars">
+                </div>
+                <div class="tilet-bar tilet-bar-sm" aria-hidden="true"></div>
+                <div class="showcase-body">
+                    <h3>Highland roots to global horizons</h3>
+                    <p>Search internships, scholarships, fellowships, and remote grants with instant requirement breakdowns.</p>
+                    <div><a class="btn btn-sm btn-primary" href="/search.html">Explore live search</a></div>
+                </div>
+            </article>
+            <article class="showcase-card">
+                <div class="showcase-media">
+                    <img src="/assets/img/habesha-community.png" alt="Ethiopian scholars and builders collaborating around laptops and a jebena coffee pot">
+                </div>
+                <div class="tilet-bar tilet-bar-sm" aria-hidden="true"></div>
+                <div class="showcase-body">
+                    <h3>Shared tables, sharp collaboration</h3>
+                    <p>Tailor scoring to your personal skills and study field, or configure organization capabilities and goals.</p>
+                    <div><a class="btn btn-sm btn-outline" href="/profile.html">Open profile</a></div>
+                </div>
+            </article>
+            <article class="showcase-card">
+                <div class="showcase-media showcase-media-svg" data-alegria="desk"></div>
+                <div class="tilet-bar tilet-bar-sm" aria-hidden="true"></div>
+                <div class="showcase-body">
+                    <h3>Every application in one ledger</h3>
+                    <p>Bookmark promising matches, update application stages, and keep private notes beside approaching deadlines.</p>
+                    <div><a class="btn btn-sm btn-outline" href="/dashboard.html">View my saved</a></div>
+                </div>
+            </article>
+        </div>
+    </section>
+
     <section id="recently-viewed-section" class="recently-viewed-section" hidden aria-labelledby="recently-viewed-title">
         <div class="section-head">
             <div>
-                <p class="kicker"><span>Recent</span> Viewed</p>
                 <h2 id="recently-viewed-title">Recently viewed</h2>
-                <p>Opportunities you opened recently.</p>
             </div>
             <button class="btn btn-sm btn-outline" type="button" id="recently-viewed-clear" hidden>Clear history</button>
         </div>

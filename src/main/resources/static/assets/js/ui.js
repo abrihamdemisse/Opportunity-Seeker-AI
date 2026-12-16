@@ -216,19 +216,19 @@
 
     const ALEGRIA_ARTS = {
         hero: '<svg class="alegria-svg" viewBox="0 0 440 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'
-            + '<path d="M58 244C22 190 42 94 126 66C204 40 264 92 330 76C394 60 426 124 402 198C378 272 288 292 206 286C128 280 94 298 58 244Z" fill="#E9DFC9"/>'
-            + '<ellipse cx="222" cy="276" rx="142" ry="12" fill="#D5C6AA"/>'
+            + '<path d="M58 244C22 190 42 94 126 66C204 40 264 92 330 76C394 60 426 124 402 198C378 272 288 292 206 286C128 280 94 298 58 244Z" fill="var(--svg-backdrop)"/>'
+            + '<ellipse cx="222" cy="276" rx="142" ry="12" fill="var(--svg-ground)"/>'
             + '<path class="alegria-float-slow" d="M74 260C66 226 52 196 34 176C54 178 72 194 82 216C78 190 84 166 96 150C98 176 96 212 92 260Z" fill="#21443A"/>'
             + '<path class="alegria-float-slow" d="M366 266C366 232 378 198 400 178C380 182 364 198 356 222C358 196 352 172 340 156C338 184 342 220 348 266Z" fill="#4B8572"/>'
             + '<g class="alegria-float">'
-            + '<rect x="256" y="42" width="128" height="82" rx="10" fill="#FFFDF6" stroke="#1C1813" stroke-width="2.5"/>'
+            + '<rect x="256" y="42" width="128" height="82" rx="10" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2.5"/>'
             + '<rect x="270" y="56" width="54" height="14" rx="7" fill="#2C6B3F"/>'
             + '<circle cx="364" cy="63" r="10" fill="#B23A25"/>'
-            + '<rect x="270" y="80" width="96" height="8" rx="4" fill="#1C1813" opacity="0.85"/>'
-            + '<rect x="270" y="96" width="72" height="7" rx="3.5" fill="#6B6153" opacity="0.55"/>'
+            + '<rect x="270" y="80" width="96" height="8" rx="4" fill="var(--svg-stroke)" opacity="0.85"/>'
+            + '<rect x="270" y="96" width="72" height="7" rx="3.5" fill="var(--muted)" opacity="0.65"/>'
             + '</g>'
             + '<g class="alegria-float-slow">'
-            + '<rect x="52" y="66" width="94" height="58" rx="9" fill="#35507E" stroke="#1C1813" stroke-width="2"/>'
+            + '<rect x="52" y="66" width="94" height="58" rx="9" fill="#35507E" stroke="var(--svg-stroke)" stroke-width="2"/>'
             + '<rect x="66" y="82" width="44" height="7" rx="3.5" fill="#FFFDF6"/>'
             + '<rect x="66" y="96" width="64" height="6" rx="3" fill="#B7CBEB"/>'
             + '</g>'
@@ -242,9 +242,9 @@
             + '<path d="M176 116C150 126 126 140 116 156C112 162 120 168 126 162C140 148 162 136 184 130Z" fill="#9E2F1C"/>'
             + '<circle cx="118" cy="160" r="7.5" fill="#B86442"/>'
             + '<g transform="translate(86 134) rotate(-18)">'
-            + '<circle cx="24" cy="24" r="19" fill="#FFFDF6" fill-opacity="0.72" stroke="#1C1813" stroke-width="3"/>'
+            + '<circle cx="24" cy="24" r="19" fill="var(--svg-card)" fill-opacity="0.82" stroke="var(--svg-stroke)" stroke-width="3"/>'
             + '<circle cx="24" cy="24" r="12" stroke="#D89428" stroke-width="2.5"/>'
-            + '<rect x="21" y="42" width="6" height="22" rx="3" fill="#1C1813"/>'
+            + '<rect x="21" y="42" width="6" height="22" rx="3" fill="var(--svg-stroke)"/>'
             + '</g>'
             + '<circle cx="198" cy="82" r="15" fill="#B86442"/>'
             + '<path d="M184 78C184 64 202 58 214 66C220 71 218 82 212 85C208 77 194 74 184 78Z" fill="#1C1813"/>'
@@ -255,20 +255,20 @@
             + '</svg>',
 
         discover: '<svg class="alegria-svg" viewBox="0 0 380 250" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'
-            + '<path d="M44 196C18 144 48 64 128 46C208 28 312 42 338 112C364 182 304 226 202 224C112 222 70 248 44 196Z" fill="#E9DFC9"/>'
-            + '<ellipse cx="190" cy="218" rx="126" ry="10" fill="#D5C6AA"/>'
+            + '<path d="M44 196C18 144 48 64 128 46C208 28 312 42 338 112C364 182 304 226 202 224C112 222 70 248 44 196Z" fill="var(--svg-backdrop)"/>'
+            + '<ellipse cx="190" cy="218" rx="126" ry="10" fill="var(--svg-ground)"/>'
             + '<path class="alegria-float-slow" d="M62 210C54 184 42 160 28 146C46 148 62 162 70 180C68 160 72 140 82 128C86 150 84 180 78 210Z" fill="#4B8572"/>'
             + '<g class="alegria-float">'
-            + '<rect x="148" y="42" width="164" height="44" rx="22" fill="#FFFDF6" stroke="#1C1813" stroke-width="2.5"/>'
+            + '<rect x="148" y="42" width="164" height="44" rx="22" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2.5"/>'
             + '<circle cx="174" cy="64" r="10" stroke="#B23A25" stroke-width="2.5"/>'
             + '<path d="M181 71L188 78" stroke="#B23A25" stroke-width="2.5" stroke-linecap="round"/>'
-            + '<rect x="198" y="59" width="84" height="10" rx="5" fill="#1C1813" opacity="0.75"/>'
+            + '<rect x="198" y="59" width="84" height="10" rx="5" fill="var(--svg-stroke)" opacity="0.78"/>'
             + '</g>'
             + '<g class="alegria-float-slow">'
-            + '<rect x="234" y="102" width="96" height="58" rx="8" fill="#FFFDF6" stroke="#1C1813" stroke-width="2"/>'
+            + '<rect x="234" y="102" width="96" height="58" rx="8" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>'
             + '<circle cx="256" cy="122" r="9" fill="#35507E"/>'
-            + '<rect x="272" y="118" width="44" height="7" rx="3.5" fill="#1C1813"/>'
-            + '<rect x="248" y="138" width="66" height="6" rx="3" fill="#6B6153" opacity="0.5"/>'
+            + '<rect x="272" y="118" width="44" height="7" rx="3.5" fill="var(--svg-stroke)"/>'
+            + '<rect x="248" y="138" width="66" height="6" rx="3" fill="var(--muted)" opacity="0.6"/>'
             + '</g>'
             + '<path d="M128 164C122 184 114 202 104 214L120 216C134 202 144 184 148 166Z" fill="#35507E"/>'
             + '<path d="M148 164C162 184 176 200 196 214L182 216C162 204 146 186 136 168Z" fill="#263D63"/>'
@@ -284,17 +284,17 @@
             + '</svg>',
 
         desk: '<svg class="alegria-svg" viewBox="0 0 340 230" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'
-            + '<path d="M46 184C24 134 62 56 144 42C226 28 294 64 304 128C314 192 252 212 168 208C92 204 68 234 46 184Z" fill="#E9DFC9"/>'
-            + '<ellipse cx="172" cy="204" rx="116" ry="9" fill="#D5C6AA"/>'
-            + '<rect x="170" y="168" width="96" height="20" rx="3" fill="#21443A" stroke="#1C1813" stroke-width="2"/>'
-            + '<rect x="178" y="148" width="84" height="20" rx="3" fill="#35507E" stroke="#1C1813" stroke-width="2"/>'
-            + '<rect x="186" y="128" width="76" height="20" rx="3" fill="#D89428" stroke="#1C1813" stroke-width="2"/>'
+            + '<path d="M46 184C24 134 62 56 144 42C226 28 294 64 304 128C314 192 252 212 168 208C92 204 68 234 46 184Z" fill="var(--svg-backdrop)"/>'
+            + '<ellipse cx="172" cy="204" rx="116" ry="9" fill="var(--svg-ground)"/>'
+            + '<rect x="170" y="168" width="96" height="20" rx="3" fill="#21443A" stroke="var(--svg-stroke)" stroke-width="2"/>'
+            + '<rect x="178" y="148" width="84" height="20" rx="3" fill="#35507E" stroke="var(--svg-stroke)" stroke-width="2"/>'
+            + '<rect x="186" y="128" width="76" height="20" rx="3" fill="#D89428" stroke="var(--svg-stroke)" stroke-width="2"/>'
             + '<g class="alegria-float">'
-            + '<rect x="206" y="44" width="88" height="66" rx="8" fill="#FFFDF6" stroke="#1C1813" stroke-width="2"/>'
+            + '<rect x="206" y="44" width="88" height="66" rx="8" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>'
             + '<path d="M266 44V74L274 68L282 74V44Z" fill="#B23A25"/>'
-            + '<rect x="218" y="60" width="38" height="8" rx="4" fill="#1C1813"/>'
-            + '<rect x="218" y="76" width="56" height="6" rx="3" fill="#6B6153" opacity="0.5"/>'
-            + '<rect x="218" y="88" width="42" height="6" rx="3" fill="#6B6153" opacity="0.4"/>'
+            + '<rect x="218" y="60" width="38" height="8" rx="4" fill="var(--svg-stroke)"/>'
+            + '<rect x="218" y="76" width="56" height="6" rx="3" fill="var(--muted)" opacity="0.6"/>'
+            + '<rect x="218" y="88" width="42" height="6" rx="3" fill="var(--muted)" opacity="0.48"/>'
             + '</g>'
             + '<path d="M126 154C116 172 104 188 94 200L110 202C124 188 136 172 142 156Z" fill="#21443A"/>'
             + '<path d="M142 154C154 174 166 190 176 200L160 202C146 190 134 174 128 158Z" fill="#18332B"/>'
@@ -352,13 +352,13 @@
             + '</svg>',
 
         profile: '<svg class="alegria-svg" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'
-            + '<path d="M24 108C10 74 36 24 88 18C140 12 172 52 162 94C152 136 96 132 58 128C32 126 38 142 24 108Z" fill="#E9DFC9"/>'
+            + '<path d="M24 108C10 74 36 24 88 18C140 12 172 52 162 94C152 136 96 132 58 128C32 126 38 142 24 108Z" fill="var(--svg-backdrop)"/>'
             + '<g class="alegria-float">'
-            + '<rect x="102" y="24" width="54" height="24" rx="12" fill="#35507E" stroke="#1C1813" stroke-width="1.8"/>'
+            + '<rect x="102" y="24" width="54" height="24" rx="12" fill="#35507E" stroke="var(--svg-stroke)" stroke-width="1.8"/>'
             + '<rect x="112" y="33" width="34" height="6" rx="3" fill="#FFFDF6"/>'
             + '</g>'
             + '<g class="alegria-float-slow">'
-            + '<rect x="108" y="60" width="52" height="24" rx="12" fill="#D89428" stroke="#1C1813" stroke-width="1.8"/>'
+            + '<rect x="108" y="60" width="52" height="24" rx="12" fill="#D89428" stroke="var(--svg-stroke)" stroke-width="1.8"/>'
             + '<rect x="118" y="69" width="32" height="6" rx="3" fill="#1C1813"/>'
             + '</g>'
             + '<path d="M44 128C44 104 52 80 70 76C88 72 98 92 98 128Z" fill="#B23A25"/>'
@@ -370,9 +370,9 @@
             + '</svg>',
 
         organization: '<svg class="alegria-svg" viewBox="0 0 180 140" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'
-            + '<path d="M22 106C10 72 38 22 92 18C146 14 172 56 162 96C152 136 96 130 56 126C32 124 34 140 22 106Z" fill="#E9DFC9"/>'
+            + '<path d="M22 106C10 72 38 22 92 18C146 14 172 56 162 96C152 136 96 130 56 126C32 124 34 140 22 106Z" fill="var(--svg-backdrop)"/>'
             + '<g class="alegria-float">'
-            + '<circle cx="90" cy="40" r="18" fill="#FFFDF6" stroke="#1C1813" stroke-width="2"/>'
+            + '<circle cx="90" cy="40" r="18" fill="var(--svg-card)" stroke="var(--svg-stroke)" stroke-width="2"/>'
             + '<path d="M90 29L93 36L100 39L93 42L90 49L87 42L80 39L87 36Z" fill="#D89428"/>'
             + '</g>'
             + '<path d="M36 126C36 102 44 82 60 78C76 74 84 94 84 126Z" fill="#21443A"/>'
@@ -385,11 +385,11 @@
             + '</svg>',
 
         'match-prompt': '<svg class="alegria-svg" viewBox="0 0 180 124" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">'
-            + '<path d="M20 92C10 62 38 18 90 16C142 14 168 50 158 86C148 122 96 116 56 114C32 112 30 122 20 92Z" fill="#E9DFC9"/>'
+            + '<path d="M20 92C10 62 38 18 90 16C142 14 168 50 158 86C148 122 96 116 56 114C32 112 30 122 20 92Z" fill="var(--svg-backdrop)"/>'
             + '<g class="alegria-float">'
-            + '<circle cx="112" cy="54" r="26" fill="#FFFDF6" stroke="#2C6B3F" stroke-width="2.5"/>'
+            + '<circle cx="112" cy="54" r="26" fill="var(--svg-card)" stroke="#2C6B3F" stroke-width="2.5"/>'
             + '<circle cx="112" cy="54" r="20" stroke="#2C6B3F" stroke-width="1.2" stroke-dasharray="3 3"/>'
-            + '<text x="112" y="59" text-anchor="middle" fill="#2C6B3F" font-family="Georgia, serif" font-weight="700" font-size="16">FIT</text>'
+            + '<text x="112" y="59" text-anchor="middle" fill="#2C6B3F" font-family="Fraunces, Georgia, serif" font-weight="800" font-size="15">FIT</text>'
             + '</g>'
             + '<path d="M36 112C38 88 48 68 64 66C76 64 84 82 82 112Z" fill="#B23A25"/>'
             + '<path d="M74 74C82 70 88 66 94 60" stroke="#B23A25" stroke-width="8" stroke-linecap="round"/>'
@@ -610,6 +610,64 @@
         }
     }
 
+    const THEME_KEY = 'os.theme';
+
+    function currentTheme() {
+        try {
+            const stored = window.localStorage.getItem(THEME_KEY);
+            if (stored === 'dark' || stored === 'light') {
+                return stored;
+            }
+        } catch (error) {
+            // Storage unavailable.
+        }
+        if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            return 'dark';
+        }
+        return 'light';
+    }
+
+    function themeButtonHtml(theme) {
+        const isDark = theme === 'dark';
+        const icon = isDark
+            ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>'
+            : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
+        const text = isDark ? 'Light' : 'Dark';
+        return '<button class="theme-toggle" id="theme-toggle" type="button" aria-pressed="' + isDark + '" title="Toggle light/dark mode">'
+            + icon + '<span>' + text + '</span></button>';
+    }
+
+    function updateThemeToggle(theme) {
+        const btn = document.getElementById('theme-toggle');
+        if (!btn) {
+            return;
+        }
+        const temp = document.createElement('div');
+        temp.innerHTML = themeButtonHtml(theme);
+        const fresh = temp.firstChild;
+        fresh.addEventListener('click', toggleTheme);
+        btn.replaceWith(fresh);
+    }
+
+    function applyTheme(theme) {
+        const resolved = theme === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', resolved);
+        try {
+            window.localStorage.setItem(THEME_KEY, resolved);
+        } catch (error) {
+            // Storage unavailable.
+        }
+        updateThemeToggle(resolved);
+        return resolved;
+    }
+
+    function toggleTheme() {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        return applyTheme(next);
+    }
+
+    applyTheme(currentTheme());
+
     async function renderHeader(activeHref) {
         const holder = document.getElementById('site-header');
         if (!holder) {
@@ -634,14 +692,23 @@
             + '<button class="btn btn-sm btn-quiet" id="sign-out" type="button">Sign out</button>'
             : '<a href="/login.html">Sign in</a><a class="btn btn-sm btn-primary" href="/register.html">Create account</a>';
 
-        holder.innerHTML = '<header class="site-header"><div class="container header-inner">'
+        const theme = currentTheme();
+        holder.innerHTML = '<header class="site-header">'
+            + '<div class="container header-inner">'
             + '<a class="brand" href="/index.html">'
             + '<span class="brand-mark" aria-hidden="true">OS</span>'
             + '<span class="brand-text"><strong>Opportunity Seeker</strong>'
-            + '<small>Field ledger · Debre Birhan University</small></span>'
+            + '<small><span class="ethio-tag">ዕድል</span> · Field ledger · Debre Birhan University</small></span>'
             + '</a>'
-            + '<nav class="nav" aria-label="Main navigation">' + links + account + '</nav>'
-            + '</div></header>';
+            + '<nav class="nav" aria-label="Main navigation">' + links + account + themeButtonHtml(theme) + '</nav>'
+            + '</div>'
+            + '<div class="tilet-bar tilet-bar-sm" aria-hidden="true"></div>'
+            + '</header>';
+
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+            themeBtn.addEventListener('click', toggleTheme);
+        }
 
         const signOut = document.getElementById('sign-out');
         if (signOut) {
@@ -664,8 +731,10 @@
         if (!holder) {
             return;
         }
-        holder.innerHTML = '<footer class="site-footer"><div class="container footer-inner">'
-            + '<span class="footer-mark">Opportunity Seeker</span>'
+        holder.innerHTML = '<footer class="site-footer">'
+            + '<div class="tilet-bar" aria-hidden="true"></div>'
+            + '<div class="container footer-inner">'
+            + '<span class="footer-mark"><span class="ethio-tag">ዕድል</span> · Opportunity Seeker</span>'
             + '<span>Academic project · COSC3053 Advanced Programming</span>'
             + '<span>Compatibility scores are indicators, not acceptance probabilities.</span>'
             + '</div></footer>';
@@ -693,6 +762,9 @@
         currentSession: currentSession,
         renderHeader: renderHeader,
         renderFooter: renderFooter,
+        currentTheme: currentTheme,
+        applyTheme: applyTheme,
+        toggleTheme: toggleTheme,
         loadPageState: loadPageState,
         savePageState: savePageState,
         restoreScroll: restoreScroll,

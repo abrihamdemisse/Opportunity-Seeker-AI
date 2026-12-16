@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Search opportunities — Opportunity Seeker</title>
     <meta name="description" content="Search live opportunities and browse stored records.">
+    <script>try{var t=localStorage.getItem("os.theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t;else if(matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.dataset.theme="dark"}catch(e){}</script>
     <link rel="stylesheet" href="/assets/css/styles.css">
 </head>
 <body>
@@ -47,7 +48,6 @@
     <section id="search-intro" aria-labelledby="search-intro-title">
         <div class="search-intro-panel">
             <div class="search-intro-copy">
-                <p class="kicker"><span>Explore</span> Live discovery</p>
                 <h2 id="search-intro-title">Start with a role, field, or funding goal</h2>
                 <p>Search live across internships, scholarships, fellowships, grants, and events. Each result is checked against your profile so you can see why it fits.</p>
                 <div class="quick-prompts" aria-label="Example searches">
@@ -57,14 +57,20 @@
                     <button class="prompt-chip" type="button" data-query="Climate grant">Climate grant</button>
                 </div>
             </div>
-            <div class="alegria-wrap" data-alegria="discover"></div>
+            <div class="habesha-frame">
+                <div class="tilet-bar tilet-bar-sm" aria-hidden="true"></div>
+                <img src="/assets/img/habesha-horizons.png" alt="Ethiopian researcher looking across highland mountains toward new opportunity horizons">
+                <div class="habesha-frame-caption">
+                    <span>Live Discovery · Addis to Everywhere</span>
+                    <span class="ethio-tag">ፍለጋ</span>
+                </div>
+            </div>
         </div>
     </section>
 
     <section id="live-results-section" hidden aria-labelledby="live-results-title">
         <div class="section-head">
             <div>
-                <p class="kicker"><span>Live</span> From the web</p>
                 <h2 id="live-results-title">Search results</h2>
                 <p id="live-results-meta"></p>
             </div>
