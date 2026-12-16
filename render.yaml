@@ -1,0 +1,54 @@
+databases:
+  - name: opportunity-seeker-db
+    plan: free
+    region: frankfurt
+    databaseName: opportunity_seeker
+    user: opportunity
+
+services:
+  - type: web
+    name: opportunity-seeker-ai-dbu
+    runtime: docker
+    plan: free
+    region: frankfurt
+    branch: main
+    healthCheckPath: /
+    envVars:
+      # Database connection (internal Render URL split into parts).
+      - key: PGHOST
+        fromDatabase:
+          name: opportunity-seeker-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: opportunity-seeker-db
+          property: port
+      - key: PGUSER
+        fromDatabase:
+          name: opportunity-seeker-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: opportunity-seeker-db
+          property: password
+      - key: PGDATABASE
+        fromDatabase:
+          name: opportunity-seeker-db
+          property: database
+      # Runtime
+      - key: PORT
+        value: "10000"
+      - key: APP_BASE_URL
+        value: https://opportunity-seeker-ai-dbu.onrender.com
+      - key: COOKIE_SECURE
+        value: "true"
+      # Search provider
+      - key: SEARCH_PROVIDER
+        value: exa
+      - key: EXA_API_KEY
+        sync: false
+      # AI extraction (defaults: Groq, openai/gpt-oss-20b)
+      - key: AI_ENABLED
+        value: "true"
+      - key: AI_API_KEY
+        sync: false
