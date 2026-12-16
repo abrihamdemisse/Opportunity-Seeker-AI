@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Opportunity record — Opportunity Seeker</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container">
+    <p class="back-link"><a href="/search.html">&larr; Back to search</a></p>
+    <div id="detail-notice" role="alert"></div>
+
+    <div class="detail-layout">
+        <div class="stack">
+            <article class="panel record" id="detail-main">
+                <div class="loading"><span class="spinner" aria-hidden="true"></span><span>Loading the record…</span></div>
+            </article>
+        </div>
+
+        <aside class="stack">
+            <section class="panel record-aside" aria-labelledby="match-title">
+                <p class="kicker"><span>Check</span> Your fit</p>
+                <h2 id="match-title">Match and eligibility</h2>
+                <div id="match-panel" aria-live="polite">
+                    <p class="hint">Compatibility is calculated from your profile and the stated requirements.</p>
+                </div>
+                <div class="btn-row aside-actions">
+                    <button class="btn btn-primary" type="button" id="save-button" disabled>Save opportunity</button>
+                    <a class="btn btn-quiet" id="apply-link" href="#" target="_blank"
+                       rel="noopener noreferrer nofollow" hidden>Open application page</a>
+                </div>
+            </section>
+        </aside>
+    </div>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/router.js"></script>
+<script src="/assets/js/opportunity.js"></script>
+</body>
+</html>

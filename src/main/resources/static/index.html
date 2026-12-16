@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Opportunity Seeker — Discover opportunities</title>
+    <meta name="description" content="Discover internships, scholarships, jobs and fellowships, and see how well they fit your profile.">
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+
+<main class="container">
+    <section id="hero" class="hero slogan-section home-hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <p class="kicker"><span>Discover</span> Opportunities</p>
+            <h1 id="hero-title">Find the right opportunity. See the why.</h1>
+            <p>Search live, check compatibility against your profile, and keep the records you want to revisit.</p>
+        </div>
+    </section>
+
+    <section class="search-band" aria-label="Search opportunities">
+        <form id="search-form" class="search-panel" novalidate>
+                <div class="field field-query">
+                    <label for="query">What are you looking for?</label>
+                    <input id="query" name="query" type="search" maxlength="200" required
+                           placeholder="Java internship" autocomplete="off">
+                    <span class="field-error" id="query-error" aria-live="polite"></span>
+                </div>
+                <div class="field">
+                    <label for="type">Type</label>
+                    <select id="type" name="type">
+                        <option value="">Any type</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="location">Location</label>
+                    <input id="location" name="location" maxlength="120" placeholder="Addis Ababa">
+                </div>
+                <div class="field">
+                    <label for="mode">Work mode</label>
+                    <select id="mode" name="mode">
+                        <option value="">Any mode</option>
+                        <option value="REMOTE">Remote</option>
+                        <option value="ONSITE">On-site</option>
+                        <option value="HYBRID">Hybrid</option>
+                    </select>
+                </div>
+                <button class="btn btn-primary search-go" type="submit" id="search-submit">Search live</button>
+        </form>
+        <p class="fine-print">Live search uses an approved search API. Results stay marked unverified
+            until you read the source page.</p>
+    </section>
+
+    <section id="recently-viewed-section" class="recently-viewed-section" hidden aria-labelledby="recently-viewed-title">
+        <div class="section-head">
+            <div>
+                <p class="kicker"><span>Recent</span> Viewed</p>
+                <h2 id="recently-viewed-title">Recently viewed</h2>
+                <p>Opportunities you opened recently.</p>
+            </div>
+            <button class="btn btn-sm btn-outline" type="button" id="recently-viewed-clear" hidden>Clear history</button>
+        </div>
+        <div id="recently-viewed" class="recent-row"></div>
+    </section>
+
+    <section id="for-you-section" class="for-you-section" aria-labelledby="for-you-title">
+        <div class="section-head">
+            <div>
+                <p class="kicker"><span>For you</span> Matched</p>
+                <h2 id="for-you-title">Opportunities for you</h2>
+                <p id="for-you-meta"></p>
+            </div>
+            <button class="btn btn-sm btn-outline" type="button" id="for-you-refresh" hidden>Refresh today</button>
+        </div>
+        <div id="for-you-notices"></div>
+        <div id="for-you-results" class="grid"></div>
+    </section>
+</main>
+
+<div id="site-footer"></div>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/router.js"></script>
+<script src="/assets/js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create account — Opportunity Seeker</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container">
+    <div class="auth-shell">
+        <aside class="auth-aside">
+            <p class="kicker"><span>New</span> Open a file</p>
+            <h1>Start your<br>own<br><em>ledger.</em></h1>
+            <ol class="auth-list">
+                <li><span>01</span>Individual accounts score against a personal profile</li>
+                <li><span>02</span>Organization accounts score against goals and capabilities</li>
+                <li><span>03</span>Your data stays private to your account</li>
+            </ol>
+        </aside>
+        <div class="auth-card">
+            <h2>Create account</h2>
+            <p class="hint">Individual accounts match opportunities to a personal profile. Organization
+                accounts discover opportunities that fit organizational goals.</p>
+            <form id="register-form" novalidate>
+                <div class="stack">
+                    <fieldset class="plain-fieldset">
+                        <legend class="hint">Account type</legend>
+                        <div class="btn-row">
+                            <label class="checkbox"><input type="radio" name="accountType" value="INDIVIDUAL" checked>
+                                Individual</label>
+                            <label class="checkbox"><input type="radio" name="accountType" value="ORGANIZATION">
+                                Organization</label>
+                        </div>
+                    </fieldset>
+                    <div class="field">
+                        <label for="displayName">Full name or contact name</label>
+                        <input id="displayName" autocomplete="name" required maxlength="120">
+                        <span class="field-error" id="displayName-error" aria-live="polite"></span>
+                    </div>
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" autocomplete="email" required maxlength="255">
+                        <span class="field-error" id="email-error" aria-live="polite"></span>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" type="password" autocomplete="new-password" required minlength="8"
+                               maxlength="72" aria-describedby="password-hint">
+                        <span class="hint" id="password-hint">At least 8 characters. Passwords are stored hashed.</span>
+                        <span class="field-error" id="password-error" aria-live="polite"></span>
+                    </div>
+                    <div id="form-notice" role="alert"></div>
+                    <button class="btn btn-primary" type="submit" id="register-submit">Create account</button>
+                </div>
+            </form>
+            <p class="hint auth-switch">Already registered? <a href="/login.html">Sign in</a>.</p>
+        </div>
+    </div>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/router.js"></script>
+<script src="/assets/js/auth.js"></script>
+</body>
+</html>

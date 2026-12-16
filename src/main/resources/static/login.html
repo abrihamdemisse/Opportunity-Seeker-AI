@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in — Opportunity Seeker</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container">
+    <div class="auth-shell">
+        <aside class="auth-aside">
+            <p class="kicker"><span>Members</span> Private desk</p>
+            <h1>Keep your<br>search<br><em>on file.</em></h1>
+            <ol class="auth-list">
+                <li><span>01</span>Score each record against your profile</li>
+                <li><span>02</span>Save the ones worth a second look</li>
+                <li><span>03</span>Track status and private notes</li>
+            </ol>
+        </aside>
+        <div class="auth-card">
+            <h2>Sign in</h2>
+            <p class="hint">Use your account to save opportunities and track applications.</p>
+            <form id="login-form" novalidate>
+                <div class="stack">
+                    <div class="field">
+                        <label for="email">Email</label>
+                        <input id="email" type="email" autocomplete="email" required maxlength="255">
+                        <span class="field-error" id="email-error" aria-live="polite"></span>
+                    </div>
+                    <div class="field">
+                        <label for="password">Password</label>
+                        <input id="password" type="password" autocomplete="current-password" required maxlength="72">
+                        <span class="field-error" id="password-error" aria-live="polite"></span>
+                    </div>
+                    <div id="form-notice" role="alert"></div>
+                    <button class="btn btn-primary" type="submit" id="login-submit">Sign in</button>
+                </div>
+            </form>
+            <p class="hint auth-switch">No account yet? <a href="/register.html">Create one</a>.</p>
+        </div>
+    </div>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/router.js"></script>
+<script src="/assets/js/auth.js"></script>
+</body>
+</html>

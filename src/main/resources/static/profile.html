@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My profile — Opportunity Seeker AI</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container">
+    <div class="section-head">
+        <div>
+            <p class="kicker"><span>File</span> Private record</p>
+            <h1>My profile</h1>
+            <p>Your profile is private. It is used only to calculate compatibility and eligibility for you.</p>
+        </div>
+        <div style="min-width:220px">
+            <div class="hint" id="completeness-text">Profile completeness</div>
+            <div class="meter" role="img" aria-labelledby="completeness-text" id="completeness-meter">
+                <span style="width:0%"></span>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-notice" role="alert"></div>
+
+    <form id="profile-form" novalidate>
+        <div class="stack">
+            <section class="panel">
+                <h2>Education and experience</h2>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="educationLevel">Education level</label>
+                        <input id="educationLevel" list="education-options" maxlength="80"
+                               placeholder="e.g. Bachelor's degree">
+                        <datalist id="education-options">
+                            <option value="High school / diploma"></option>
+                            <option value="Bachelor's degree"></option>
+                            <option value="Master's degree"></option>
+                            <option value="Doctorate"></option>
+                        </datalist>
+                        <span class="hint">Free text is accepted. Common levels are suggested.</span>
+                    </div>
+                    <div class="field">
+                        <label for="fieldOfStudy">Field of study</label>
+                        <input id="fieldOfStudy" maxlength="120" placeholder="e.g. Computer Science">
+                    </div>
+                    <div class="field">
+                        <label for="institution">Institution</label>
+                        <input id="institution" maxlength="160" placeholder="e.g. Debre Birhan University">
+                    </div>
+                    <div class="field">
+                        <label for="graduationYear">Graduation year</label>
+                        <input id="graduationYear" type="number" min="1950" max="2100" step="1">
+                    </div>
+                    <div class="field">
+                        <label for="experienceLevel">Experience level</label>
+                        <select id="experienceLevel">
+                            <option value="">Not stated</option>
+                            <option value="NONE">None</option>
+                            <option value="ENTRY">Entry</option>
+                            <option value="JUNIOR">Junior</option>
+                            <option value="MID">Mid</option>
+                            <option value="SENIOR">Senior</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="yearsExperience">Years of experience</label>
+                        <input id="yearsExperience" type="number" min="0" max="60" step="1">
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Preferences and goals</h2>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="preferredLocation">Preferred location</label>
+                        <input id="preferredLocation" maxlength="120" placeholder="e.g. Addis Ababa">
+                    </div>
+                    <div class="field">
+                        <label for="preferredMode">Preferred work mode</label>
+                        <select id="preferredMode">
+                            <option value="">Not stated</option>
+                            <option value="REMOTE">Remote</option>
+                            <option value="ONSITE">On-site</option>
+                            <option value="HYBRID">Hybrid</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="availableHoursPerWeek">Available hours per week</label>
+                        <input id="availableHoursPerWeek" type="number" min="0" max="168" step="1">
+                    </div>
+                    <div class="field full">
+                        <label for="careerGoals">Career goals</label>
+                        <textarea id="careerGoals" maxlength="4000"
+                                  placeholder="What do you want to do next? Short goals help the interest comparison."></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Skills</h2>
+                <p class="hint">Skills are compared with the skills stated by the opportunity.</p>
+                <div id="skills-container" class="stack"></div>
+                <div class="btn-row" style="margin-top:0.8rem">
+                    <button class="btn btn-sm btn-outline" type="button" id="add-skill">Add skill</button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Interests and opportunity types</h2>
+                <div class="field">
+                    <label for="interests">Interests (separate with commas)</label>
+                    <input id="interests" maxlength="600" placeholder="e.g. Software Engineering, Public Health">
+                </div>
+                <fieldset style="border:0;padding:0;margin:1rem 0 0">
+                    <legend class="hint" style="margin-bottom:0.5rem">Preferred opportunity types</legend>
+                    <div class="checkbox-grid" id="types-grid"></div>
+                </fieldset>
+            </section>
+
+            <div class="btn-row">
+                <button class="btn btn-primary" type="submit" id="save-profile">Save profile</button>
+                <a class="btn btn-outline" href="/search.html">Back to search</a>
+            </div>
+        </div>
+    </form>
+
+    <section class="panel" style="margin-top:1.5rem" id="suggestions-panel" hidden>
+        <h2>Improve your matches</h2>
+        <ul class="list-plain" id="suggestions-list"></ul>
+    </section>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/router.js"></script>
+<script src="/assets/js/profile.js"></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Organization profile — Opportunity Seeker AI</title>
+    <link rel="stylesheet" href="/assets/css/styles.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="container">
+    <div class="section-head">
+        <div>
+            <p class="kicker"><span>File</span> Organization record</p>
+            <h1>Organization profile</h1>
+            <p>Use this profile to discover opportunities that match your sector, goals and capabilities.</p>
+        </div>
+    </div>
+    <div id="org-notice" role="alert"></div>
+
+    <form id="org-form" novalidate>
+        <div class="stack">
+            <section class="panel">
+                <h2>Organization details</h2>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="organizationName">Organization name</label>
+                        <input id="organizationName" maxlength="160" required>
+                        <span class="field-error" id="organizationName-error" aria-live="polite"></span>
+                    </div>
+                    <div class="field">
+                        <label for="sector">Sector</label>
+                        <input id="sector" maxlength="120" placeholder="e.g. Education technology">
+                    </div>
+                    <div class="field">
+                        <label for="website">Website</label>
+                        <input id="website" maxlength="255" placeholder="https://example.org">
+                    </div>
+                    <div class="field">
+                        <label for="location">Location</label>
+                        <input id="location" maxlength="120" placeholder="e.g. Addis Ababa">
+                    </div>
+                    <div class="field full">
+                        <label for="description">Description</label>
+                        <textarea id="description" maxlength="4000"></textarea>
+                    </div>
+                    <div class="field full">
+                        <label for="goals">Goals</label>
+                        <textarea id="goals" maxlength="4000"
+                                  placeholder="What is the organization trying to achieve?"></textarea>
+                    </div>
+                    <div class="field full">
+                        <label for="needs">Needs</label>
+                        <textarea id="needs" maxlength="4000"
+                                  placeholder="What does the organization need? e.g. event partners, teacher training, funding"></textarea>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Capabilities and areas of interest</h2>
+                <div class="form-grid">
+                    <div class="field">
+                        <label for="capabilities">Capabilities — list one per line</label>
+                        <textarea id="capabilities" placeholder="e.g. Java development&#10;Data analysis"></textarea>
+                    </div>
+                    <div class="field">
+                        <label for="areasOfInterest">Areas of interest — list one per line</label>
+                        <textarea id="areasOfInterest" placeholder="e.g. Education technology&#10;Climate action&#10;Youth events"></textarea>
+                    </div>
+                </div>
+                <fieldset style="border:0;padding:0;margin:1rem 0 0">
+                    <legend class="hint" style="margin-bottom:0.5rem">Opportunity preferences — preferred opportunity categories</legend>
+                    <div class="checkbox-grid" id="org-types-grid"></div>
+                </fieldset>
+            </section>
+
+            <div class="btn-row">
+                <button class="btn btn-primary" type="submit" id="save-org">Save organization profile</button>
+                <a class="btn btn-outline" href="/search.html">Back to search</a>
+            </div>
+        </div>
+    </form>
+</main>
+<div id="site-footer"></div>
+<script src="/assets/js/api.js"></script>
+<script src="/assets/js/ui.js"></script>
+<script src="/assets/js/router.js"></script>
+<script src="/assets/js/organization.js"></script>
+</body>
+</html>
