@@ -45,12 +45,4 @@ public final class SearchDtos {
             Instant searchedAt) {
     }
 
-    public record ForYouResponse(
-            LocalDate date,
-            boolean cached,
-            int addedCount,
-            List<SearchResultView> results,
-            List<String> notices,
-            Instant generatedAt) {
-    }
 }

@@ -192,8 +192,6 @@ Public: browsing, details, search, vocabulary, authentication endpoints.
 | GET, PUT | `/api/profile` | Individual profile |
 | GET, PUT | `/api/organization-profile` | Organization profile |
 | POST | `/api/search` | Live opportunity search |
-| GET | `/api/for-you` | Today's saved "For you" list (builds it once per day) |
-| POST | `/api/for-you/refresh` | Search again today, skipping records already shown today |
 | GET | `/api/opportunities` | Browse stored records with a live match for signed-in users (`query`, `type`, `location`, `mode`, `deadlineBefore`, `page`, `size`) |
 | GET | `/api/opportunities/{id}` | Opportunity details |
 | POST | `/api/opportunities/{id}/match` | Calculate and store match and eligibility |

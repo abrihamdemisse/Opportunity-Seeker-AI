@@ -75,15 +75,6 @@ public class OpportunityDiscoveryService {
     }
 
     public SearchDtos.SearchResponse search(SearchDtos.SearchRequest request, User user) {
-        return search(request, user, Set.of());
-    }
-
-    /**
-     * Runs a live search and skips any hit whose canonical URL is in {@code excludedCanonicalUrls}.
-     * Used by the daily "For you" refresh to ignore records already shown today.
-     */
-    public SearchDtos.SearchResponse search(SearchDtos.SearchRequest request, User user,
-                                            Set<String> excludedCanonicalUrls) {
         String query = request.query().trim();
         if (query.isEmpty()) {
             throw ApiException.badRequest("Enter a search query.");
@@ -91,10 +82,8 @@ public class OpportunityDiscoveryService {
         int requestedPage = request.page() == null ? 0 : Math.max(request.page(), 0);
         int requestedSize = request.size() == null ? 12 : Math.min(Math.max(request.size(), 1), 50);
         WebSearchProvider provider = resolveProvider();
-        Set<String> excluded = excludedCanonicalUrls == null ? Set.of() : excludedCanonicalUrls;
-        int providerCount = excluded.isEmpty()
-                ? properties.search().maxResults()
-                : Math.max(properties.search().maxResults(), 50);
+        Set<String> excluded = Set.of();
+        int providerCount = properties.search().maxResults();
 
         List<SearchHit> hits;
         try {
