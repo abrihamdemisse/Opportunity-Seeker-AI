@@ -62,56 +62,6 @@
         </div>
     </section>
 
-    <section id="browse-section" class="browse-section" aria-labelledby="browse-title">
-        <div class="section-head">
-            <div>
-                <p class="kicker"><span>Archive</span> Checked records</p>
-                <h2 id="browse-title">Stored opportunities</h2>
-                <p>Records that were already discovered and validated. Sample records are labelled.</p>
-            </div>
-        </div>
-
-        <form id="browse-filters" class="filter-bar">
-            <div class="field">
-                <label for="browse-query">Keyword</label>
-                <input id="browse-query" maxlength="120" placeholder="Title, organization or description">
-            </div>
-            <div class="field">
-                <label for="browse-type">Type</label>
-                <select id="browse-type">
-                    <option value="">Any type</option>
-                </select>
-            </div>
-            <div class="field">
-                <label for="browse-location">Location</label>
-                <input id="browse-location" maxlength="120" placeholder="e.g. Ethiopia">
-            </div>
-            <div class="field">
-                <label for="browse-mode">Work mode</label>
-                <select id="browse-mode">
-                    <option value="">Any mode</option>
-                    <option value="REMOTE">Remote</option>
-                    <option value="ONSITE">On-site</option>
-                    <option value="HYBRID">Hybrid</option>
-                </select>
-            </div>
-            <div class="field">
-                <label for="browse-deadline">Closing on or before</label>
-                <input id="browse-deadline" type="date">
-            </div>
-            <div class="field field-submit">
-                <button class="btn btn-outline" type="submit">Apply filters</button>
-            </div>
-        </form>
-
-        <div id="browse-status" class="sr-only" role="status" aria-live="polite"></div>
-        <div id="browse-results" class="grid"></div>
-        <div class="pagination">
-            <button class="btn btn-sm btn-quiet" id="browse-prev" type="button">Previous</button>
-            <span id="browse-page-info" class="page-info">Page 1</span>
-            <button class="btn btn-sm btn-quiet" id="browse-next" type="button">Next</button>
-        </div>
-    </section>
 </main>
 
 <div id="site-footer"></div>

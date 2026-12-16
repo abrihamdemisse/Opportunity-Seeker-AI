@@ -1,4 +1,4 @@
-/* Search page: live search plus browsing stored opportunities. */
+/* Search page: live search. */
 (function () {
     'use strict';
 
@@ -6,9 +6,6 @@
         'TRAINING', 'GRANT', 'PARTNERSHIP', 'EVENT', 'RESEARCH', 'VOLUNTEER'];
     const ORG_TYPES = ['PARTNERSHIP', 'EVENT', 'GRANT', 'RESEARCH'];
     let currentSession = null;
-
-    let browsePage = 0;
-    let browseTotalPages = 1;
 
     let liveResults = [];
     let livePage = 0;
@@ -21,7 +18,7 @@
     }
 
     function saveSearchState() {
-        if (liveSearching || !document.getElementById('browse-query')) {
+        if (liveSearching) {
             return;
         }
         const meta = document.getElementById('live-results-meta');
@@ -47,40 +44,21 @@
                 prevDisabled: prev ? prev.disabled : true,
                 nextDisabled: next ? next.disabled : true,
                 paginationHidden: pagination ? pagination.hidden : true
-            },
-            browse: {
-                page: browsePage,
-                query: document.getElementById('browse-query').value,
-                type: document.getElementById('browse-type').value,
-                location: document.getElementById('browse-location').value,
-                mode: document.getElementById('browse-mode').value,
-                deadline: document.getElementById('browse-deadline').value
             }
         });
     }
 
     function restoreSearchState(state) {
-        if (!state) {
+        if (!state || !state.live) {
             return false;
         }
+        const live = state.live;
         const setValue = function (id, value) {
             const input = document.getElementById(id);
             if (input && value !== undefined && value !== null) {
                 input.value = value;
             }
         };
-        const browse = state.browse || {};
-        setValue('browse-query', browse.query);
-        setValue('browse-type', browse.type);
-        setValue('browse-location', browse.location);
-        setValue('browse-mode', browse.mode);
-        setValue('browse-deadline', browse.deadline);
-        browsePage = Math.max(Number(browse.page) || 0, 0);
-
-        const live = state.live;
-        if (!live) {
-            return true;
-        }
         setValue('query', live.query);
         setValue('type', live.type);
         setValue('location', live.location);
@@ -119,19 +97,7 @@
         if (section) {
             section.hidden = !live.visible;
         }
-        setSearchMode(Boolean(live.visible));
         return true;
-    }
-
-    function setSearchMode(active) {
-        const browse = document.getElementById('browse-section');
-        if (browse) {
-            browse.hidden = Boolean(active);
-        }
-        const liveSection = document.getElementById('live-results-section');
-        if (liveSection && !active) {
-            // Keep live section visibility managed by search state.
-        }
     }
 
     function isOrganization() {
@@ -144,12 +110,8 @@
             return '<option value="' + type + '">' + UI.label(type) + '</option>';
         }).join('');
         const typeSelect = document.getElementById('type');
-        const browseTypeSelect = document.getElementById('browse-type');
         if (typeSelect) {
             typeSelect.insertAdjacentHTML('beforeend', options);
-        }
-        if (browseTypeSelect) {
-            browseTypeSelect.insertAdjacentHTML('beforeend', options);
         }
     }
 
@@ -179,7 +141,7 @@
 
         if (!liveResults.length) {
             results.innerHTML = UI.emptyState('No live results were found for this query.',
-                '<p class="hint">Try broader keywords, or browse the stored opportunities below.</p>');
+                '<p class=\"hint\">Try broader keywords.</p>');
             if (pagination) {
                 pagination.hidden = true;
             }
@@ -233,7 +195,6 @@
         }
 
         const filters = readSearchFilters();
-        setSearchMode(true);
         if (section) {
             section.hidden = false;
         }
@@ -276,7 +237,7 @@
             }
             if (notices) {
                 notices.innerHTML = (response.notices || []).map(function (notice) {
-                    return '<div class="notice notice-info">' + UI.escape(notice) + '</div>';
+                    return '<div class=\"notice notice-info\">' + UI.escape(notice) + '</div>';
                 }).join('');
             }
             renderLivePage();
@@ -288,10 +249,9 @@
             let message = error.message;
             if (error.code === 'SEARCH_PROVIDER_NOT_CONFIGURED') {
                 message = 'Live search is not set up on this server yet. An administrator must add a search '
-                    + 'provider key. You can still browse the stored opportunities below.';
+                    + 'provider key.';
             } else if (error.code === 'SEARCH_PROVIDER_ERROR') {
-                message = 'The search service did not respond. Check your connection and try again. '
-                    + 'Stored opportunities are still available.';
+                message = 'The search service did not respond. Check your connection and try again.';
             }
             if (meta) {
                 meta.textContent = '';
@@ -302,7 +262,7 @@
             const resultsEl = document.getElementById('live-results');
             if (resultsEl) {
                 resultsEl.innerHTML = UI.emptyState('No live results to show.',
-                    '<button class="btn btn-sm btn-outline" type="button" id="retry-search">Try again</button>');
+                    '<button class=\"btn btn-sm btn-outline\" type=\"button\" id=\"retry-search\">Try again</button>');
             }
             const retry = document.getElementById('retry-search');
             if (retry) {
@@ -326,93 +286,6 @@
         }
     }
 
-    async function loadBrowse() {
-        const results = document.getElementById('browse-results');
-        const status = document.getElementById('browse-status');
-        if (results) {
-            UI.loading(results, 'Loading stored opportunities…');
-        }
-        if (status) {
-            status.textContent = 'Loading stored opportunities.';
-        }
-
-        const params = new URLSearchParams();
-        const query = document.getElementById('browse-query').value.trim();
-        const type = document.getElementById('browse-type').value;
-        const location = document.getElementById('browse-location').value.trim();
-        const mode = document.getElementById('browse-mode').value;
-        const deadline = document.getElementById('browse-deadline').value;
-        if (query) {
-            params.set('query', query);
-        }
-        if (type) {
-            params.set('type', type);
-        }
-        if (location) {
-            params.set('location', location);
-        }
-        if (mode) {
-            params.set('mode', mode);
-        }
-        if (deadline) {
-            params.set('deadlineBefore', deadline);
-        }
-        params.set('page', String(browsePage));
-        params.set('size', '9');
-
-        try {
-            const page = await Api.get('/api/opportunities?' + params.toString());
-            browseTotalPages = Math.max(page.totalPages, 1);
-            const pageInfo = document.getElementById('browse-page-info');
-            if (pageInfo) {
-                pageInfo.textContent =
-                    'Page ' + (page.page + 1) + ' of ' + browseTotalPages + ' · ' + page.totalItems + ' record'
-                    + (page.totalItems === 1 ? '' : 's');
-            }
-            const prev = document.getElementById('browse-prev');
-            const next = document.getElementById('browse-next');
-            if (prev) {
-                prev.disabled = page.page <= 0;
-            }
-            if (next) {
-                next.disabled = page.page + 1 >= browseTotalPages;
-            }
-
-            if (!page.items.length) {
-                if (results) {
-                    results.innerHTML = UI.emptyState('No stored opportunities match these filters.');
-                }
-                if (status) {
-                    status.textContent = 'No stored opportunities match these filters.';
-                }
-            } else {
-                let items = page.items;
-                if (isOrganization()) {
-                    items = items.filter(function (item) {
-                        return item && item.opportunity && ORG_TYPES.indexOf(item.opportunity.opportunityType) !== -1;
-                    });
-                }
-                if (results) {
-                    results.innerHTML = items.map(function (item) {
-                        return UI.opportunityCard(item.opportunity, item.match);
-                    }).join('');
-                }
-                if (status) {
-                    status.textContent = items.length + ' stored opportunities loaded.';
-                }
-            }
-        } catch (error) {
-            if (results) {
-                results.innerHTML = UI.errorBox(error.message);
-            }
-            if (status) {
-                status.textContent = 'Stored opportunities could not be loaded.';
-            }
-        }
-        saveSearchState();
-    }
-
-    // Save filters and results before the router swaps this page out.
     window.addEventListener('os:leave', saveSearchState);
 
     UI.page('search', async function () {
@@ -421,8 +294,6 @@
         fillTypeSelects();
 
         const restored = restoreSearchState(UI.loadPageState());
-        await loadBrowse();
-
         const params = new URLSearchParams(window.location.search);
         if (!restored && params.get('query')) {
             const queryInput = document.getElementById('query');
@@ -453,7 +324,6 @@
         const clearResults = document.getElementById('clear-results');
         if (clearResults) {
             clearResults.addEventListener('click', function () {
-                setSearchMode(false);
                 const liveSection = document.getElementById('live-results-section');
                 if (liveSection) {
                     liveSection.hidden = true;
@@ -472,32 +342,6 @@
                 }
                 liveResults = [];
                 saveSearchState();
-            });
-        }
-        const browseFilters = document.getElementById('browse-filters');
-        if (browseFilters) {
-            browseFilters.addEventListener('submit', function (event) {
-                event.preventDefault();
-                browsePage = 0;
-                loadBrowse();
-            });
-        }
-        const browsePrev = document.getElementById('browse-prev');
-        if (browsePrev) {
-            browsePrev.addEventListener('click', function () {
-                if (browsePage > 0) {
-                    browsePage -= 1;
-                    loadBrowse();
-                }
-            });
-        }
-        const browseNext = document.getElementById('browse-next');
-        if (browseNext) {
-            browseNext.addEventListener('click', function () {
-                if (browsePage + 1 < browseTotalPages) {
-                    browsePage += 1;
-                    loadBrowse();
-                }
             });
         }
         const livePrev = document.getElementById('live-prev');
