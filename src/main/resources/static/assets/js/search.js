@@ -24,8 +24,29 @@
         }
     }
 
+    // The last search is kept across history entries so the Back link on a
+    // record can return to the search the user came from.
+    const LAST_SEARCH_KEY = 'os.lastSearchState';
+
+    function readLastSearch() {
+        try {
+            const raw = window.sessionStorage.getItem(LAST_SEARCH_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (error) {
+            return null;
+        }
+    }
+
+    function writeLastSearch(state) {
+        try {
+            window.sessionStorage.setItem(LAST_SEARCH_KEY, JSON.stringify(state));
+        } catch (error) {
+            // Storage can be blocked or full. The page still works without it.
+        }
+    }
+
     function saveSearchState() {
-        if (liveSearching) {
+        if (liveSearching || !document.getElementById('search-form')) {
             return;
         }
         const meta = document.getElementById('live-results-meta');
@@ -35,7 +56,8 @@
         const prev = document.getElementById('live-prev');
         const next = document.getElementById('live-next');
         const pagination = document.getElementById('live-pagination');
-        UI.savePageState({
+        const state = {
+            scrollY: window.scrollY || window.pageYOffset || 0,
             live: {
                 visible: isLiveVisible(),
                 query: document.getElementById('query').value,
@@ -52,7 +74,9 @@
                 nextDisabled: next ? next.disabled : true,
                 paginationHidden: pagination ? pagination.hidden : true
             }
-        });
+        };
+        UI.savePageState(state);
+        writeLastSearch(state);
     }
 
     function restoreSearchState(state) {
@@ -297,13 +321,21 @@
     }
 
     window.addEventListener('os:leave', saveSearchState);
+    window.addEventListener('pagehide', saveSearchState);
 
     UI.page('search', async function () {
         UI.renderFooter();
         currentSession = await UI.renderHeader('/search.html');
         fillTypeSelects();
 
-        const restored = restoreSearchState(UI.loadPageState());
+        let restoredState = UI.loadPageState();
+        let restored = restoreSearchState(restoredState);
+        if (!restored) {
+            restoredState = readLastSearch();
+            restored = restoreSearchState(restoredState);
+        }
+        const savedScrollY = restored && restoredState && Number(restoredState.scrollY) > 0
+            ? Number(restoredState.scrollY) : 0;
         const params = new URLSearchParams(window.location.search);
         if (!restored && params.get('query')) {
             const queryInput = document.getElementById('query');
@@ -325,7 +357,15 @@
             await runLiveSearch();
         }
         UI.restoreScroll();
-        window.addEventListener('pagehide', saveSearchState);
+        if (savedScrollY > 0) {
+            // Scroll after the router finishes its own reset so the user is back
+            // at the same spot in the results list.
+            [80, 180, 400].forEach(function (delay) {
+                setTimeout(function () {
+                    window.scrollTo(0, savedScrollY);
+                }, delay);
+            });
+        }
 
         const searchForm = document.getElementById('search-form');
         if (searchForm) {

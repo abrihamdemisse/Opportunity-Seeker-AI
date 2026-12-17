@@ -209,8 +209,30 @@
         }
     }
 
+    function bindBackLink() {
+        const link = document.querySelector('.back-link a');
+        if (!link) {
+            return;
+        }
+        link.addEventListener('click', function (event) {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey
+                || event.ctrlKey || event.shiftKey || event.altKey) {
+                return;
+            }
+            event.preventDefault();
+            event.stopPropagation();
+            // Same as the browser Back button. Fall back to search when there is no history.
+            if (window.history.length > 1) {
+                window.history.back();
+            } else {
+                UI.go('/search.html');
+            }
+        });
+    }
+
     UI.page('opportunity', async function () {
         UI.renderFooter();
+        bindBackLink();
         opportunityId = null;
         savedId = null;
         session = await UI.renderHeader('/index.html');
